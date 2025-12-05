@@ -7,9 +7,13 @@ plugins {
 
 kotlin {
     androidTarget()
+
+    jvm("desktop")
     iosX64()
     iosArm64()
     iosSimulatorArm64()
+
+    jvmToolchain(17)
 
     sourceSets {
         val commonMain by getting {
@@ -18,6 +22,7 @@ kotlin {
                 implementation(compose.foundation)
                 implementation(compose.material3)
                 implementation(compose.components.resources)
+                implementation(compose.materialIconsExtended)
             }
         }
         val commonTest by getting
@@ -36,6 +41,12 @@ kotlin {
             }
         }
         val androidUnitTest by getting
+        val desktopMain by getting {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+            }
+        }
+        val desktopTest by getting
         val iosMain by creating {
             dependsOn(commonMain)
             iosX64Main.dependsOn(this)
@@ -48,6 +59,12 @@ kotlin {
             iosArm64Test.dependsOn(this)
             iosSimulatorArm64Test.dependsOn(this)
         }
+    }
+}
+
+compose.desktop {
+    application {
+        mainClass = "com.demo.instagram.DesktopMainKt"
     }
 }
 
